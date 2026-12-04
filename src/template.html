@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
+  @font-face { font-family: "Galmuri11"; src: url("assets/fonts/Galmuri11.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Galmuri11"; src: url("assets/fonts/Galmuri11-Bold.woff2") format("woff2"); font-weight: 700 800; font-display: swap; }
   :root {
     --bg: #05040a;
     --panel: rgba(10, 6, 22, 0.92);
@@ -17,7 +19,7 @@
     --acid: #39ff14;
     --text: #d9d2ff;
     --dim: #6c5f9c;
-    --font: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    --font: "JetBrains Mono", "Galmuri11", ui-monospace, Consolas, monospace;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--font); overflow: hidden; }
@@ -86,30 +88,30 @@
  ██║╚██╗██║██╔══╝  ██║   ██║██║╚██╗██║██║  ██║██╔══╝  ██║    ╚██╗ ██╔╝██╔══╝
  ██║ ╚████║███████╗╚██████╔╝██║ ╚████║██████╔╝███████╗███████╗╚████╔╝ ███████╗
  ╚═╝  ╚═══╝╚══════╝ ╚═════╝ ╚═╝  ╚═══╝╚═════╝ ╚══════╝╚══════╝ ╚═══╝  ╚══════╝</pre>
-  <div class="sub">MINE // BUILD // FABRICATE // SURVIVE THE DARK</div>
+  <div class="sub">채굴 // 건설 // 제작 // 어둠에서 살아남기</div>
   <div id="tip"></div>
   <div class="btns">
-    <button class="neo" id="btnContinue">&gt; CONTINUE SIGNAL</button>
-    <button class="neo pink" id="btnNew">&gt; NEW WORLD</button>
+    <button class="neo" id="btnContinue">&gt; 신호 재개</button>
+    <button class="neo pink" id="btnNew">&gt; 새로운 세계</button>
   </div>
-  <label class="seed">SEED <input id="seedIn" placeholder="random" maxlength="16"></label>
+  <label class="seed">시드 <input id="seedIn" placeholder="랜덤" maxlength="16"></label>
   <div class="controls">
-    <b>A</b><b>D</b> move &nbsp; <b>W</b>/<b>SPACE</b> jump·swim &nbsp; <b>LMB</b> mine·attack &nbsp; <b>RMB</b> place·eat<br>
-    <b>1-9</b>/<b>WHEEL</b> hotbar &nbsp; <b>E</b> cargo + fabricator &nbsp; <b>ESC</b> pause
+    <b>A</b><b>D</b> 이동 &nbsp; <b>W</b>/<b>SPACE</b> 점프·수영 &nbsp; <b>LMB</b> 채굴·공격 &nbsp; <b>RMB</b> 설치·먹기<br>
+    <b>1-9</b>/<b>WHEEL</b> 핫바 &nbsp; <b>E</b> 화물 + 제작기 &nbsp; <b>ESC</b> 일시정지
   </div>
-  <div class="credit">engine: Claude (Opus 5.5) · world content: Antigravity (Gemini 4 Neon)</div>
+  <div class="credit">엔진: Claude (Opus 5.5) · 월드 콘텐츠: Antigravity (Gemini 4 Neon) · 한국어 번역: sigco3111</div>
 </div>
 
 <div id="inv" class="overlay hidden">
   <div class="panel">
     <div class="cols">
       <section>
-        <h2>// CARGO</h2>
+        <h2>// 화물</h2>
         <div id="slots"></div>
-        <p class="hint">Click to pick up / drop / swap. Top row is your hotbar.<br>Shift-click a recipe to fabricate as many as you can.</p>
+        <p class="hint">클릭으로 집기 / 놓기 / 교체. 맨 윗줄이 핫바입니다.<br>레시피를 Shift+클릭하면 가능한 최대 수량을 제작합니다.</p>
       </section>
       <section>
-        <h2>// FABRICATOR</h2>
+        <h2>// 제작기</h2>
         <div id="recipes"></div>
       </section>
     </div>
@@ -119,16 +121,16 @@
 
 <div id="pause" class="overlay hidden">
   <div class="panel">
-    <h2>// PAUSED</h2>
+    <h2>// 일시정지</h2>
     <div class="btns">
-      <button class="neo" id="btnResume">&gt; RESUME</button>
-      <button class="neo pink" id="btnQuit">&gt; SAVE + EXIT</button>
+      <button class="neo" id="btnResume">&gt; 계속하기</button>
+      <button class="neo pink" id="btnQuit">&gt; 저장 + 종료</button>
     </div>
   </div>
 </div>
 
 <div id="dead" class="overlay hidden">
-  <div class="panel"><h1>SIGNAL LOST</h1><p class="sub">re-materialising at spawn...</p></div>
+  <div class="panel"><h1>신호 소실</h1><p class="sub">스폰 지점에서 재구성 중...</p></div>
 </div>
 
 <script id="content" type="application/json">__CONTENT__</script>
@@ -303,7 +305,7 @@ function newPlayer() { return { x: spawn.x, y: spawn.y, w: 0.7, h: 1.8, vx: 0, v
 function newGame(seed) {
   generate(seed); player = newPlayer(); inv = Array(36).fill(null); sel = 0; mobs = []; parts = []; time = 0.06;
   addItem('pulse_berry', 3, true); addItem('neon_beacon', 4, true);
-  toast('// link established. dig in. night falls fast.', '#00f5d4');
+  toast('// 링크 확립. 채굴 시작. 밤은 빨리 찾아옵니다.', '#00f5d4');
   camX = player.x - cols() / 2; camY = player.y - rows() / 2;
 }
 
@@ -313,7 +315,7 @@ function addItem(id, n, quiet) {
   for (const s of inv) if (n > 0 && s && s.id === id && s.n < max) { const t = Math.min(n, max - s.n); s.n += t; n -= t; }
   for (let i = 0; i < inv.length && n > 0; i++) if (!inv[i]) { const t = Math.min(n, max); inv[i] = { id, n: t }; n -= t; }
   if (!quiet && start - n > 0) toast(`+${start - n} ${ITEMS[id].name}`, ITEMS[id].fg);
-  if (n > 0) toast('cargo full — item lost', '#ff007f');
+  if (n > 0) toast('화물이 가득 찼습니다 — 아이템 소실', '#ff007f');
   if (!document.getElementById('inv').classList.contains('hidden')) renderInv();
 }
 const countOf = id => inv.reduce((s, it) => s + (it && it.id === id ? it.n : 0), 0);
@@ -439,7 +441,7 @@ function updateMobs(dt) {
     // contact damage
     if (d.damage > 0 && d.behavior !== 'explode' && m.cd <= 0 && Math.abs(dx) < 0.8 && Math.abs(dy) < 1.3) { hurtPlayer(d.damage, Math.sign(dx) * 9); m.cd = 0.9; }
     if (d.behavior === 'explode') {
-      if (dist < 1.9 && m.fuse <= 0) { m.fuse = 1.3; toast('!! capacitor overload imminent', '#ff9e00'); }
+      if (dist < 1.9 && m.fuse <= 0) { m.fuse = 1.3; toast('!! 커패시터 과부하 폭발 임박', '#ff9e00'); }
       if (m.fuse > 0) { m.fuse -= dt; if (dist > 4.5) m.fuse = 0; else if (m.fuse <= 0) { explode(m.x + .4, m.y + .45, 3.2, d.damage); m.hp = -999; m.noDrop = true; } }
     }
     // night creatures de-rez in daylight or next to a beacon (no loot from that)
@@ -524,7 +526,7 @@ function update(dt) {
     if (b === AIR || LIQUID.has(b) || B.hardness < 0) mining = null;
     else {
       if (!mining || mining.x !== tx || mining.y !== ty) mining = { x: tx, y: ty, p: 0, warned: false };
-      if (heldTier() < (B.tier || 0)) { if (!mining.warned) { toast(`${B.name} needs a tier ${B.tier} cutter`, '#ff007f'); mining.warned = true; } }
+      if (heldTier() < (B.tier || 0)) { if (!mining.warned) { toast(`${B.name} — 티어 ${B.tier} 이상의 커터 필요`, '#ff007f'); mining.warned = true; } }
       else {
         const t = heldTier(), mult = isMiner(held() && held().id) ? 1 / (1 + t * 0.9) : (B.hardness >= 1 ? 1.6 : 1);
         mining.p += dt / Math.max(0.08, B.hardness * mult);
@@ -537,8 +539,8 @@ function update(dt) {
   if (mouse.r && placeCd <= 0) {
     placeCd = 0.18; const h = held();
     if (h && ITEMS[h.id].kind === 'food') {
-      if (p.hp < 100) { p.hp = Math.min(100, p.hp + (ITEMS[h.id].heal || 10)); takeSel(); toast(`consumed ${ITEMS[h.id].name} (+${ITEMS[h.id].heal})`, '#39ff14'); burst(p.x + .35, p.y + .3, '+', '#39ff14', 6, 3); }
-      else if (mouse.rClick) toast('vitals already at max', '#6c5f9c');
+      if (p.hp < 100) { p.hp = Math.min(100, p.hp + (ITEMS[h.id].heal || 10)); takeSel(); toast(`${ITEMS[h.id].name} 섭취 (+${ITEMS[h.id].heal})`, '#39ff14'); burst(p.x + .35, p.y + .3, '+', '#39ff14', 6, 3); }
+      else if (mouse.rClick) toast('체력이 이미 최대입니다', '#6c5f9c');
     } else if (h && ITEMS[h.id].kind === 'block' && reach) {
       const cur = get(tx, ty), hasNb = [[1,0],[-1,0],[0,1],[0,-1]].some(([a, c]) => { const n = get(tx + a, ty + c); return n !== AIR && !LIQUID.has(n); });
       const blocked = (tx + 1 > p.x && tx < p.x + p.w && ty + 1 > p.y && ty < p.y + p.h) || mobs.some(m => tx + 1 > m.x && tx < m.x + m.w && ty + 1 > m.y && ty < m.y + m.h);
@@ -592,7 +594,7 @@ let scan;
 function resize() {
   DPR = Math.min(2, devicePixelRatio || 1);
   CW = innerWidth < 700 ? 11 : 14; CH = innerWidth < 700 ? 14 : 18;
-  FONT = `700 ${Math.round(CH * 0.86)}px "JetBrains Mono", ui-monospace, Consolas, monospace`;
+  FONT = `700 ${Math.round(CH * 0.86)}px "JetBrains Mono", "Galmuri11", ui-monospace, Consolas, monospace`;
   for (const c of [view, scene]) { c.width = innerWidth * DPR; c.height = innerHeight * DPR; }
   bloom.width = Math.ceil(view.width / 4); bloom.height = Math.ceil(view.height / 4);
   scan = document.createElement('canvas'); scan.width = 4; scan.height = 3 * DPR;
@@ -673,7 +675,7 @@ function render(now) {
     ctx.save(); ctx.shadowColor = m.d.fg; ctx.shadowBlur = 12;
     if (m.fuse > 0 && Math.floor(now / 90) % 2) col = '#ffffff';
     const bob = m.fly ? Math.sin(now / 300 + m.ph) * 2 : 0;
-    ctx.font = `800 ${Math.round(CH * 1.05)}px "JetBrains Mono", monospace`;
+    ctx.font = `800 ${Math.round(CH * 1.05)}px "JetBrains Mono", "Galmuri11", monospace`;
     glyph(m.d.glyph, px - CW * 0.1, py + bob - 2, col); ctx.restore();
     if (m.hp < m.d.hp) { ctx.fillStyle = '#2a1f4a'; ctx.fillRect(px - 2, py - 6, CW + 4, 2); ctx.fillStyle = m.d.fg; ctx.fillRect(px - 2, py - 6, (CW + 4) * clamp(m.hp / m.d.hp, 0, 1), 2); }
   }
@@ -732,12 +734,12 @@ function drawPlayer(ox, oy, x0, y0, now) {
   const p = player, px = ox + (p.x - x0) * CW - (CW - p.w * CW) / 2, py = oy + (p.y - y0) * CH;
   if (p.inv > 0 && Math.floor(now / 70) % 2) return;
   const legs = Math.abs(p.vx) > 0.5 && p.ground ? (Math.floor(p.walk * 2.5) % 2 ? '/\\'[0] : '\\') : !p.ground ? '^' : 'A';
-  ctx.save(); ctx.font = `800 ${Math.round(CH * 0.95)}px "JetBrains Mono", monospace`;
+  ctx.save(); ctx.font = `800 ${Math.round(CH * 0.95)}px "JetBrains Mono", "Galmuri11", monospace`;
   ctx.shadowColor = '#00f5d4'; ctx.shadowBlur = 10;
   glyph('@', px, py - 1, '#e8fffb');
   glyph(legs, px, py + CH * 0.82, '#00f5d4');
   const h = held();
-  if (h) { ctx.font = `700 ${Math.round(CH * 0.7)}px "JetBrains Mono", monospace`; ctx.shadowColor = ITEMS[h.id].fg; glyph(ITEMS[h.id].glyph, px + p.face * CW * 0.75, py + CH * 0.45, ITEMS[h.id].fg); }
+  if (h) { ctx.font = `700 ${Math.round(CH * 0.7)}px "JetBrains Mono", "Galmuri11", monospace`; ctx.shadowColor = ITEMS[h.id].fg; glyph(ITEMS[h.id].glyph, px + p.face * CW * 0.75, py + CH * 0.45, ITEMS[h.id].fg); }
   ctx.restore();
 }
 function drawCursor() {
@@ -750,12 +752,12 @@ function drawCursor() {
 function hudText(s, x, y, color, glow) { vctx.fillStyle = color; if (glow) { vctx.shadowColor = color; vctx.shadowBlur = 8; } vctx.fillText(s, x, y); vctx.shadowBlur = 0; }
 function drawHUD(now) {
   const c = vctx; c.setTransform(DPR, 0, 0, DPR, 0, 0);
-  c.font = `700 13px "JetBrains Mono", ui-monospace, monospace`; c.textAlign = 'left'; c.textBaseline = 'top';
+  c.font = `700 13px "JetBrains Mono", "Galmuri11", ui-monospace, monospace`; c.textAlign = 'left'; c.textBaseline = 'top';
   const p = player, depth = Math.floor(p.y + p.h) - surf[clamp(Math.floor(p.x), 0, W - 1)];
   const hr = (time * 24 + 6) % 24, clock = `${String(Math.floor(hr)).padStart(2, '0')}:${String(Math.floor(hr % 1 * 60)).padStart(2, '0')}`;
   const bname = C.biomes[biomeAt[clamp(Math.floor(p.x), 0, W - 1)]].name.toUpperCase();
   hudText('NEONDELVE', 16, 14, '#ff007f', true);
-  hudText(`// ${bname}  ·  X ${Math.floor(p.x)}  ${depth > 0 ? 'DEPTH ' + depth : 'ALT ' + (-depth)}  ·  ${clock} ${sunAlt() > 0 ? 'DAY' : 'NIGHT'}`, 110, 14, '#9b5de5');
+  hudText(`// ${bname}  ·  X ${Math.floor(p.x)}  ${depth > 0 ? '심도 ' + depth : '고도 ' + (-depth)}  ·  ${clock} ${sunAlt() > 0 ? '낮' : '밤'}`, 110, 14, '#9b5de5');
   // vitals bar
   const segs = 20, fill = Math.ceil(p.hp / 100 * segs);
   const hpCol = p.hp > 50 ? '#39ff14' : p.hp > 25 ? '#ffd60a' : '#ff007f';
@@ -771,12 +773,12 @@ function drawHUD(now) {
     c.fillStyle = on ? 'rgba(0,245,212,.12)' : 'rgba(10,6,22,.75)'; c.fillRect(x + 2, by, sw - 4, 44);
     c.strokeStyle = on ? '#00f5d4' : '#3a2a66'; c.lineWidth = on ? 2 : 1; if (on) { c.shadowColor = '#00f5d4'; c.shadowBlur = 12; }
     c.strokeRect(x + 2.5, by + .5, sw - 5, 43); c.shadowBlur = 0;
-    c.font = '10px "JetBrains Mono", monospace'; c.fillStyle = '#4a3f75'; c.fillText(String(i + 1), x + 9, by + 8);
-    if (s) { c.font = '800 21px "JetBrains Mono", monospace'; hudText(ITEMS[s.id].glyph, x + sw / 2, by + 22, ITEMS[s.id].fg, true);
-      if (s.n > 1) { c.font = '700 10px "JetBrains Mono", monospace'; hudText(String(s.n), x + sw - 11, by + 36, '#d9d2ff'); } }
+    c.font = '10px "JetBrains Mono", "Galmuri11", monospace'; c.fillStyle = '#4a3f75'; c.fillText(String(i + 1), x + 9, by + 8);
+    if (s) { c.font = '800 21px "JetBrains Mono", "Galmuri11", monospace'; hudText(ITEMS[s.id].glyph, x + sw / 2, by + 22, ITEMS[s.id].fg, true);
+      if (s.n > 1) { c.font = '700 10px "JetBrains Mono", "Galmuri11", monospace'; hudText(String(s.n), x + sw - 11, by + 36, '#d9d2ff'); } }
   }
-  const h = held(); c.font = '700 12px "JetBrains Mono", monospace';
-  if (h) { const it = ITEMS[h.id]; hudText(it.name.toUpperCase() + (it.kind === 'tool' ? `  ·  ${isMiner(h.id) ? 'MINE T' + it.tier + '  ·  ' : ''}DMG ${it.damage}` :it.kind === 'food' ? `  ·  +${it.heal} HP (RMB)` : ''), innerWidth / 2, by - 12, it.fg, true); }
+  const h = held(); c.font = '700 12px "JetBrains Mono", "Galmuri11", monospace';
+  if (h) { const it = ITEMS[h.id]; hudText(it.name.toUpperCase() + (it.kind === 'tool' ? `  ·  ${isMiner(h.id) ? '채굴 T' + it.tier + '  ·  ' : ''}공격 ${it.damage}` :it.kind === 'food' ? `  ·  +${it.heal} HP (우클릭)` : ''), innerWidth / 2, by - 12, it.fg, true); }
 }
 
 // ---------- inventory UI ----------
@@ -791,12 +793,12 @@ function renderInv() {
   C.recipes.forEach(r => {
     const has = () => Object.entries(r.in).every(([k, v]) => countOf(k) >= v), o = ITEMS[r.out];
     const ok = has() && canFit(r.out, r.count, r.in);
-    const b = document.createElement('button'); b.className = 'rec'; b.disabled = !ok; if (has() && !ok) b.title = 'cargo full';
+    const b = document.createElement('button'); b.className = 'rec'; b.disabled = !ok; if (has() && !ok) b.title = '화물 가득';
     b.innerHTML = `<span class="g" style="color:${o.fg};text-shadow:0 0 8px ${o.fg}">${esc(o.glyph)}</span><span class="nm">${esc(o.name)} ×${r.count}</span><span class="req">` +
       Object.entries(r.in).map(([k, v]) => `<span class="${countOf(k) >= v ? 'ok' : 'no'}">${v} ${esc(ITEMS[k].name)}</span>`).join(' · ') + '</span>';
     b.onclick = e => { let n = 0; // craft one at a time so every batch is checked for room first
       do { if (!has() || !canFit(r.out, r.count, r.in)) break; Object.entries(r.in).forEach(([k, v]) => take(k, v)); addItem(r.out, r.count, true); n++; } while (e.shiftKey && n < 64);
-      if (n) toast(`fabricated ${r.count * n} ${o.name}`, o.fg); renderInv(); };
+      if (n) toast(`${o.name} ${r.count * n}개 제작 완료`, o.fg); renderInv(); };
     rl.appendChild(b);
   });
   const hd = document.getElementById('held'); hd.classList.toggle('hidden', !cursorStack);
@@ -835,7 +837,7 @@ function load() {
     generate(s.seed); const bin = atob(s.world); for (let i = 0; i < world.length; i++) world[i] = bin.charCodeAt(i);
     for (let x = 0; x < W; x++) recomputeSky(x);
     player = newPlayer(); Object.assign(player, s.p); spawn = s.spawn || spawn; inv = s.inv; sel = s.sel || 0; time = s.time || 0.06;
-    mobs = []; parts = []; toast('// signal restored', '#00f5d4');
+    mobs = []; parts = []; toast('// 신호 복구됨', '#00f5d4');
     camX = player.x - cols() / 2; camY = player.y - rows() / 2; return true;
   } catch (e) { return false; }
 }

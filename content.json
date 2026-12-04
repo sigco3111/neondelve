@@ -2,7 +2,7 @@
   "blocks": [
     {
       "id": "air",
-      "name": "Void Air",
+      "name": "보이드 에어",
       "glyph": " ",
       "fg": "#000000",
       "bg": "#06060c",
@@ -14,7 +14,7 @@
     },
     {
       "id": "neon_turf",
-      "name": "Neon Turf",
+      "name": "네온 잔디",
       "glyph": "^",
       "fg": "#39ff14",
       "bg": "#09140a",
@@ -26,7 +26,7 @@
     },
     {
       "id": "silt_soil",
-      "name": "Carbon Silt",
+      "name": "카본 실트",
       "glyph": ":",
       "fg": "#9b5de5",
       "bg": "#120b1c",
@@ -38,7 +38,7 @@
     },
     {
       "id": "basalt_slab",
-      "name": "Grid Basalt",
+      "name": "그리드 현무암",
       "glyph": "#",
       "fg": "#6c7bbd",
       "bg": "#0d101c",
@@ -50,7 +50,7 @@
     },
     {
       "id": "null_substrate",
-      "name": "Null Substrate",
+      "name": "널 기반암",
       "glyph": "X",
       "fg": "#ff007f",
       "bg": "#14040c",
@@ -62,7 +62,7 @@
     },
     {
       "id": "fiber_trunk",
-      "name": "Fiber Trunk",
+      "name": "섬유 줄기",
       "glyph": "|",
       "fg": "#ff9e00",
       "bg": "#1a1005",
@@ -74,7 +74,7 @@
     },
     {
       "id": "holo_canopy",
-      "name": "Holo Canopy",
+      "name": "홀로 캐노피",
       "glyph": "&",
       "fg": "#00f5d4",
       "bg": "#041816",
@@ -86,7 +86,7 @@
     },
     {
       "id": "phosphor_grit",
-      "name": "Phosphor Grit",
+      "name": "인광 자갈",
       "glyph": ".",
       "fg": "#ffd60a",
       "bg": "#1a1606",
@@ -98,7 +98,7 @@
     },
     {
       "id": "cryo_coolant",
-      "name": "Cryo Coolant",
+      "name": "극저온 냉각수",
       "glyph": "~",
       "fg": "#00bbf9",
       "bg": "#031524",
@@ -110,7 +110,7 @@
     },
     {
       "id": "volt_vein",
-      "name": "Volt Vein",
+      "name": "볼트 광맥",
       "glyph": "+",
       "fg": "#00f5d4",
       "bg": "#0a1a1c",
@@ -122,7 +122,7 @@
     },
     {
       "id": "plasma_vein",
-      "name": "Plasma Vein",
+      "name": "플라스마 광맥",
       "glyph": "*",
       "fg": "#ff2a85",
       "bg": "#1c0814",
@@ -134,7 +134,7 @@
     },
     {
       "id": "aether_vein",
-      "name": "Aether Vein",
+      "name": "에테르 광맥",
       "glyph": "$",
       "fg": "#c77dff",
       "bg": "#17071e",
@@ -146,7 +146,7 @@
     },
     {
       "id": "lumen_moss",
-      "name": "Lumen Moss",
+      "name": "루멘 이끼",
       "glyph": ";",
       "fg": "#72efdd",
       "bg": "#061c1a",
@@ -158,7 +158,7 @@
     },
     {
       "id": "cyber_ash",
-      "name": "Synth Ash",
+      "name": "신스 재",
       "glyph": "%",
       "fg": "#f72585",
       "bg": "#190814",
@@ -170,7 +170,7 @@
     },
     {
       "id": "synth_plank",
-      "name": "Synth Plank",
+      "name": "신스 판자",
       "glyph": "=",
       "fg": "#ffbe0b",
       "bg": "#1f1505",
@@ -182,7 +182,7 @@
     },
     {
       "id": "alloy_brick",
-      "name": "Alloy Brick",
+      "name": "합금 벽돌",
       "glyph": "H",
       "fg": "#00bbf9",
       "bg": "#0a1524",
@@ -194,7 +194,7 @@
     },
     {
       "id": "neon_beacon",
-      "name": "Neon Beacon",
+      "name": "네온 비컨",
       "glyph": "0",
       "fg": "#00ffff",
       "bg": "#062229",
@@ -208,7 +208,7 @@
   "items": [
     {
       "id": "carbon_cutter",
-      "name": "Carbon Cutter",
+      "name": "카본 커터",
       "glyph": "T",
       "fg": "#ffbe0b",
       "kind": "tool",
@@ -217,7 +217,7 @@
     },
     {
       "id": "volt_ripper",
-      "name": "Volt Ripper",
+      "name": "볼트 리퍼",
       "glyph": "T",
       "fg": "#00f5d4",
       "kind": "tool",
@@ -226,7 +226,7 @@
     },
     {
       "id": "plasma_bore",
-      "name": "Plasma Bore",
+      "name": "플라스마 보어",
       "glyph": "T",
       "fg": "#ff2a85",
       "kind": "tool",
@@ -235,7 +235,7 @@
     },
     {
       "id": "pulse_blade",
-      "name": "Pulse Blade",
+      "name": "펄스 블레이드",
       "glyph": "/",
       "fg": "#00ffff",
       "kind": "tool",
@@ -244,7 +244,7 @@
     },
     {
       "id": "aether_glaive",
-      "name": "Aether Glaive",
+      "name": "에테르 글레이브",
       "glyph": "!",
       "fg": "#c77dff",
       "kind": "tool",
@@ -253,42 +253,42 @@
     },
     {
       "id": "volt_shard",
-      "name": "Volt Shard",
+      "name": "볼트 파편",
       "glyph": "+",
       "fg": "#00f5d4",
       "kind": "material"
     },
     {
       "id": "plasma_cell",
-      "name": "Plasma Cell",
+      "name": "플라스마 셀",
       "glyph": "*",
       "fg": "#ff2a85",
       "kind": "material"
     },
     {
       "id": "aether_core",
-      "name": "Aether Core",
+      "name": "에테르 코어",
       "glyph": "$",
       "fg": "#c77dff",
       "kind": "material"
     },
     {
       "id": "static_wire",
-      "name": "Static Wire",
+      "name": "스태틱 전선",
       "glyph": "~",
       "fg": "#39ff14",
       "kind": "material"
     },
     {
       "id": "fuse_powder",
-      "name": "Fuse Powder",
+      "name": "퓨즈 화약",
       "glyph": ":",
       "fg": "#ff9e00",
       "kind": "material"
     },
     {
       "id": "pulse_berry",
-      "name": "Pulse Berry",
+      "name": "펄스 베리",
       "glyph": "o",
       "fg": "#39ff14",
       "kind": "food",
@@ -296,7 +296,7 @@
     },
     {
       "id": "synth_ration",
-      "name": "Synth Ration",
+      "name": "신스 배급식",
       "glyph": "=",
       "fg": "#ffbe0b",
       "kind": "food",
@@ -405,7 +405,7 @@
   "mobs": [
     {
       "id": "glitch_hare",
-      "name": "Glitch Hare",
+      "name": "글리치 토끼",
       "glyph": "r",
       "fg": "#39ff14",
       "hp": 18,
@@ -417,7 +417,7 @@
     },
     {
       "id": "null_stalker",
-      "name": "Null Stalker",
+      "name": "널 스토커",
       "glyph": "S",
       "fg": "#ff007f",
       "hp": 40,
@@ -429,7 +429,7 @@
     },
     {
       "id": "capacitor_mite",
-      "name": "Capacitor Mite",
+      "name": "커패시터 진드기",
       "glyph": "m",
       "fg": "#ff9e00",
       "hp": 28,
@@ -441,7 +441,7 @@
     },
     {
       "id": "prism_drifter",
-      "name": "Prism Drifter",
+      "name": "프리즘 표류체",
       "glyph": "D",
       "fg": "#b5179e",
       "hp": 55,
@@ -455,7 +455,7 @@
   "biomes": [
     {
       "id": "neon_gridlands",
-      "name": "Neon Gridlands",
+      "name": "네온 그리드랜드",
       "surface": "neon_turf",
       "subsurface": "silt_soil",
       "tree_chance": 0.22,
@@ -464,7 +464,7 @@
     },
     {
       "id": "phosphor_dunes",
-      "name": "Phosphor Dunes",
+      "name": "인광 사구",
       "surface": "phosphor_grit",
       "subsurface": "phosphor_grit",
       "tree_chance": 0.03,
@@ -473,7 +473,7 @@
     },
     {
       "id": "magenta_wastes",
-      "name": "Magenta Wastes",
+      "name": "마젠타 황무지",
       "surface": "cyber_ash",
       "subsurface": "basalt_slab",
       "tree_chance": 0.07,
@@ -482,7 +482,7 @@
     },
     {
       "id": "lumen_canopy",
-      "name": "Lumen Canopy",
+      "name": "루멘 캐노피",
       "surface": "lumen_moss",
       "subsurface": "silt_soil",
       "tree_chance": 0.42,
@@ -491,11 +491,11 @@
     }
   ],
   "tips": [
-    "Jack into a Carbon Cutter before sundown; bare knuckles won't crack Volt Veins.",
-    "Wire Neon Beacons along your shafts so Null Stalkers lose the dark.",
-    "Keep distance from Capacitor Mites—their overload clears rock and chrome alike.",
-    "Harvest Holo Canopies for Pulse Berries before your vitals flatline.",
-    "Deep Grid Basalt hides Plasma and Aether seams; bring a high-tier bore.",
-    "Null Substrate marks the terminal floor—no rig in the sector cuts past it."
+    "해가 지기 전에 카본 커터를 만들어 두세요. 맨손으로는 볼트 광맥을 캘 수 없습니다.",
+    "갱도를 따라 네온 비컨을 설치하면 널 스토커가 어둠 속에서 다가오지 못합니다.",
+    "커패시터 진드기와는 거리를 두세요. 과부하 폭발은 암석도 당신도 함께 날려 버립니다.",
+    "체력이 바닥나기 전에 홀로 캐노피에서 펄스 베리를 수확해 두세요.",
+    "깊은 곳의 그리드 현무암 너머에 플라스마와 에테르 광맥이 숨어 있습니다. 상위 등급 장비를 챙기세요.",
+    "널 기반암은 세계의 맨 밑바닥입니다. 이 구역의 어떤 장비로도 뚫고 지나갈 수 없습니다."
   ]
 }
